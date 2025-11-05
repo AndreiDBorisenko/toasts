@@ -1,17 +1,19 @@
-import React from 'react';
-
 import Toast from '../Toast';
 import styles from './ToastShelf.module.css';
+import { ToastContext } from '../../providers/ToastProvider';
+import { useContext } from 'react'
 
 function ToastShelf() {
+  const { toasts } = useContext(ToastContext)
   return (
     <ol className={styles.wrapper}>
-      <li className={styles.toastWrapper}>
-        <Toast variant="notice">Example notice toast</Toast>
-      </li>
-      <li className={styles.toastWrapper}>
-        <Toast variant="error">Example error toast</Toast>
-      </li>
+      {
+        toasts.map(({key, variant, message }) => {
+          return <li key={key} className={styles.toastWrapper}>
+            <Toast id={key} variant={variant}>{message}</Toast>
+          </li>
+        })
+      }
     </ol>
   );
 }
